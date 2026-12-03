@@ -18,13 +18,20 @@ table Sales
 		displayFolder: Sales
 		lineageTag: 20fc6da4-5350-518c-854c-64968b62fa9c
 
-	/// The state's markup: sales minus what the state paid the vendors.
+	/// The state's markup: sales minus what the state paid the vendors, on the lines with a known cost (the state's files leave the cost empty before mid-2025).
 	measure 'Gross Margin' = SUM ( 'Sales'[Gross Margin Dollars] )
 		formatString: \$#,##0
 		displayFolder: Margin
 		lineageTag: 570a8b75-5e5c-570c-945f-d6d4df6296f0
 
-	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Sales] )
+	/// Sales on the lines with a known cost: what the margin is measured against.
+	measure 'Sales With Known Cost' = CALCULATE ( [Sales], NOT ISBLANK ( 'Sales'[State Cost] ) )
+		formatString: \$#,##0
+		displayFolder: Margin
+		lineageTag: 2ca7a92c-c465-42ab-b3a0-adfa47617259
+
+	/// Blank for a period without any known cost (2023 and 2024).
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Sales With Known Cost] )
 		formatString: 0.0%
 		displayFolder: Margin
 		lineageTag: e8c16321-6cb7-5091-892f-1fc8db1ac971

@@ -6,8 +6,8 @@ publishes every sale to licensed stores.
 
 ![Monthly Sales by Category Group](../docs/charts/retail-monthly.svg)
 
-**Last 12 months:** {{retail_sales_12m}} in sales (-29.1% vs the 12 months before),
-from 11,343,469 sales lines loaded (2023-01 to 2026-10). Live charts:
+**Last 12 months:** $416.8M in sales (-3.0% vs the 12 months before),
+from 9,750,895 sales lines loaded (2023-01 to 2026-10). Live charts:
 https://rcammerata.github.io/data-portfolio/retail.html
 
 ## Data
@@ -19,13 +19,21 @@ bottle size, cost and price. County population (another state dataset) adds sale
 ## Pipeline
 
 * A Python loader downloads each year it needs once (the state's API hands out a whole year as a
-  zip of CSV files), reads it in one pass, and parses and validates each line (dates, numbers;
-  the yearly files number invoices only, so each line gets `<invoice>-<n>`). It sends each month
-  to `etl.usp_stage_iowa` in chunks as JSON (`OPENJSON ... WITH` with positional paths).
+  zip of CSV files), reads it in one pass, and parses and validates each line (dates, numbers).
+  The yearly files carry no line numbers of their own, so each line's id is its invoice plus a
+  hash of what was sold (day, store, item, quantities, prices): a line the file repeats gets the
+  same id. It sends each month to `etl.usp_stage_iowa` in chunks as JSON (`OPENJSON ... WITH`
+  with positional paths).
 * `etl.usp_load_iowa_month` loads a month in **one transaction**: it checks the staged row count
   against the download, adds and updates the dimensions (type 1, latest attributes win only
   when the month is newer), replaces that month's facts (so reloads are idempotent), removes
-  duplicate lines, and logs the load.
+  duplicate lines, and logs the load (`dw.load_log`: rows received, kept, dropped as duplicates).
+* **Data quality found in the source:** the state's yearly downloads repeat whole blocks of
+  lines, and which months changes from one download to the next (in October 2026 most of nine
+  months of 2023-2025 came twice, 1.6 million lines; in December, Oct-Dec 2025, 477,000 lines).
+  The duplicate check drops them and the load log shows how many per month. The files also leave
+  the bottle cost empty before mid-2025, so cost and margin are only measured where the state
+  published a cost.
 * Each monthly run reloads the latest two months, because the state corrects recent data.
 
 ## Model
@@ -54,5 +62,5 @@ Files: [`sql/`](sql/) in deployment order, the loader in [`etl/`](etl/).
 ## Power BI
 
 `powerbi/RetailSales.pbip`. A star schema with a marked date table; measures include sales,
-gross margin %, average price per liter, sales prior year, YoY %, year to date and category
-share.
+gross margin % (on the lines with a known cost), average price per liter, sales prior year,
+YoY %, year to date and category share.

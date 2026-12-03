@@ -72,7 +72,9 @@ GO
 
 /* Sales lines from the 'report_from' setting on (Power BI doesn't need all the history the
    database keeps). The invoice number is left out: it is unique per row and would only make
-   the Power BI model bigger. */
+   the Power BI model bigger. The state's files leave the bottle cost empty before mid-2025 (kept
+   as 0 in the fact table): cost and margin are NULL there, so the margin is only measured where
+   the cost is known, never as if those bottles had cost nothing. */
 CREATE VIEW rpt.fact_sales
 AS
 SELECT
@@ -85,8 +87,8 @@ SELECT
     f.bottles_sold,
     f.sale_dollars,
     f.volume_liters,
-    CONVERT(decimal(12, 2), f.bottles_sold * f.state_bottle_cost) AS state_cost_dollars,
-    CONVERT(decimal(12, 2), f.sale_dollars - f.bottles_sold * f.state_bottle_cost) AS gross_margin_dollars
+    CONVERT(decimal(12, 2), f.bottles_sold * NULLIF(f.state_bottle_cost, 0)) AS state_cost_dollars,
+    CONVERT(decimal(12, 2), f.sale_dollars - f.bottles_sold * NULLIF(f.state_bottle_cost, 0)) AS gross_margin_dollars
 FROM dw.fact_sales AS f
 CROSS APPLY (
     SELECT COALESCE(MAX(TRY_CONVERT(date, s.setting_value)), DATEFROMPARTS(YEAR(SYSUTCDATETIME()) - 3, 1, 1)) AS report_from

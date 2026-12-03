@@ -5,16 +5,27 @@ out a whole year at once, as a zip of CSV files. So the loader downloads each ye
 reads it in one pass, and sends each wanted month's lines to staging in chunks
 (etl.usp_stage_iowa). Then it loads each month into the star schema in one transaction
 (etl.usp_load_iowa_month, which checks the row count first). Monthly runs reload the latest two
-months, because the state sometimes corrects recent data.
+months, because the state sometimes corrects recent data. `portfolio retail run --reload` loads
+every month of its range again (after a change to how lines are read).
 
-The yearly files number invoices but not their lines, so each line gets "<invoice>-<n>" in file
-order. A month is always reloaded whole, so the numbers only need to be consistent within a load.
+The yearly files have no line numbers of their own (2023-2025's invoice_id is already one per line,
+2026's one per invoice), and they repeat whole blocks of lines, different ones from one download
+to the next: on Oct 23, 2026 most of nine months of 2023-2025 came twice (1.6 million lines), on
+Dec 3 Oct-Dec 2025 (477,000). So each line's id is "<invoice>-<12 hex>" made from what was sold
+(line_id): a repeated line gets the same id, and etl.usp_load_iowa_month keeps one and counts the
+rest in the load log's duplicate_rows. Until then the lines were numbered in file order, so a
+repeat got a new number and was loaded twice.
+
+Those files also leave the state's bottle cost and retail price empty before mid-2025 (the fact
+table keeps 0 there): the report view rpt.fact_sales takes a 0 cost as unknown, so the margin is
+measured only where the state published a cost.
 """
 
 from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import http.client
 import io
 import os
@@ -155,22 +166,23 @@ def parse_point(v: str | None) -> tuple[float | None, float | None]:
 
 
 def parse_row(raw: list[str], cols: dict[str, int], month: dt.date,
-              line_id: str | None = None) -> list[Any] | None:
+              invoice: str | None = None) -> list[Any] | None:
     """One CSV row -> the 23-value list etl.usp_stage_iowa expects, or None if unusable.
 
-    line_id is the line's number from LineNumbers, for files that have only invoice numbers.
+    invoice is the line's invoice number, for files without line numbers of their own: the line's
+    id is then made from it and what was sold (line_id).
     """
     def get(name: str) -> str | None:
         i = cols.get(name)
         return raw[i] if i is not None and i < len(raw) else None
 
-    invoice = line_id or _clean(get("invoice_line_no"), 40)
+    line = None if invoice else _clean(get("invoice_line_no"), 40)
     day = _date(get("sale_date"))
-    if not invoice or not day or not day.startswith(month.strftime("%Y-%m")):
+    if not (invoice or line) or not day or not day.startswith(month.strftime("%Y-%m")):
         return None
     lat, lon = parse_point(get("latitude"))
-    return [
-        invoice, day, _int(get("store_number")), _clean(get("store_name")), _clean(get("address")),
+    row = [
+        line, day, _int(get("store_number")), _clean(get("store_name")), _clean(get("address")),
         _place(get("city")), _zip(get("zip_code")), lat, lon, _place(get("county")),
         _int(get("category_number")), _clean(get("category_name"), 100), _int(get("vendor_number")),
         _clean(get("vendor_name")), _clean(get("item_number"), 20), _clean(get("item_description")),
@@ -178,6 +190,19 @@ def parse_row(raw: list[str], cols: dict[str, int], month: dt.date,
         _num(get("state_bottle_retail")), _int(get("bottles_sold")), _num(get("sale_dollars")),
         _num(get("volume_liters")),
     ]
+    if invoice:
+        row[0] = line_id(invoice, row)
+    return row
+
+
+def line_id(invoice: str, row: list[Any]) -> str:
+    """'<invoice>-<12 hex>' from what a parsed line sold: the day, store, category, vendor, item,
+    pack, bottle size, the state's cost and price, bottles, dollars and liters. A line the file
+    repeats gets the same id, so the load keeps one; names and addresses are left out, so a repeat
+    with a store's name spelled differently is still the same sale. (48 bits: that two different
+    lines of one invoice get the same id is less likely than one in a million over all the years.)"""
+    sold = (row[1], row[2], row[10], row[12], row[14], row[16], row[17], row[18], row[19], row[20], row[21], row[22])
+    return f"{invoice}-{hashlib.blake2b(repr(sold).encode(), digest_size=6).hexdigest()}"
 
 
 def row_month(raw: list[str], cols: dict[str, int]) -> dt.date | None:
@@ -187,15 +212,11 @@ def row_month(raw: list[str], cols: dict[str, int]) -> dt.date | None:
     return dt.date(int(day[:4]), int(day[5:7]), 1) if day else None
 
 
-class LineNumbers:
-    """Numbers the lines of each invoice 001, 002, ... in file order."""
-
-    def __init__(self) -> None:
-        self.seen: dict[str, int] = {}
-
-    def next(self, invoice: str) -> str:
-        n = self.seen[invoice] = self.seen.get(invoice, 0) + 1
-        return f"{invoice}-{n:03d}"
+def invoice_of(raw: list[str], cols: dict[str, int]) -> str | None:
+    """The invoice number of a row from a file without line numbers (27 characters at most, so
+    its line id fits the 40 of invoice_line_no)."""
+    i = cols["invoice_id"]
+    return _clean(raw[i], 27) if i < len(raw) else None
 
 
 def month_start(value: str | dt.date) -> dt.date:
@@ -373,20 +394,14 @@ def load_year(srv: SqlServer, who: Login, year: int, months: Iterable[dt.date],
             buffers[month] = []
 
     try:
-        numbers = LineNumbers()
         for header, rows in year_parts(path, year):
             cols = column_map(header)
-            numbered = "invoice_line_no" not in cols
+            by_invoice = "invoice_line_no" not in cols
             for raw in rows:
                 month = row_month(raw, cols) if raw else None
                 if month not in buffers:
                     continue
-                line_id = None
-                if numbered:
-                    i = cols["invoice_id"]
-                    invoice = _clean(raw[i], 30) if i < len(raw) else None
-                    line_id = numbers.next(invoice) if invoice else None
-                row = parse_row(raw, cols, month, line_id)
+                row = parse_row(raw, cols, month, invoice_of(raw, cols) if by_invoice else None)
                 if row is None:
                     skipped[month] += 1
                     continue
@@ -411,7 +426,8 @@ def load_year(srv: SqlServer, who: Login, year: int, months: Iterable[dt.date],
 
 def run(env: dict[str, str] | None = None, srv: SqlServer | None = None, first: str | None = None,
         last: str | None = None, today: dt.date | None = None, get: Callable[..., bytes] = http_get,
-        download: Callable[[int], Path | None] | None = None) -> dict[str, Any]:
+        download: Callable[[int], Path | None] | None = None, reload: bool = False) -> dict[str, Any]:
+    """Loads the missing months and the newest two again; with reload, every month from first to last."""
     env = env if env is not None else hbcommon.load_env()
     if env.get("HB_SQL") != "1":
         return {"ok": True, "skipped": "SQL Server is not set up"}
@@ -422,7 +438,7 @@ def run(env: dict[str, str] | None = None, srv: SqlServer | None = None, first: 
     first_m = month_start(first or env.get("HB_RETAIL_FROM") or dt.date(today.year - YEARS_BACK, 1, 1))
     last_m = month_start(last) if last else add_months(today.replace(day=1), -1)
     loaded = [m["load_month"] for m in (srv.call(who, "etl.usp_get_loaded_months") or [])]
-    todo = months_to_load(loaded, first_m, last_m)
+    todo = months_between(first_m, last_m) if reload else months_to_load(loaded, first_m, last_m)
     done: list[dict[str, Any]] = []
     started = int(time.time())
     for year in sorted({m.year for m in todo}):
@@ -480,10 +496,8 @@ def probe(get: Callable[..., bytes] = http_get, opener: Callable[..., Any] = url
         out["unmapped"] = [n for n, _c in FIELDS if n not in cols]
         if rows:
             month = row_month(rows[0], cols)
-            line_id = None
-            if "invoice_line_no" not in cols:
-                line_id = LineNumbers().next(_clean(rows[0][cols["invoice_id"]], 30) or "?")
-            out["sample"] = parse_row(rows[0], cols, month, line_id) if month else None
+            invoice = (invoice_of(rows[0], cols) or "?") if "invoice_line_no" not in cols else None
+            out["sample"] = parse_row(rows[0], cols, month, invoice) if month else None
     except ValueError as exc:
         out["ok"] = False
         out["error"] = str(exc)

@@ -83,11 +83,16 @@ WHERE cfg.report_start IS NULL
 GO
 
 /* Finished runs only: a run without an end (still going, or cut off by missing data) would
-   distort the averages. */
+   distort the averages. Blips under a minute are not runs either: the dehumidifier reported on
+   and off again within a second, 14 times on the afternoon of Nov 14, 2026. Runs that start in a
+   testing window are left out too ('test_periods_local', local times, each "yyyy-mm-ddThh:mm/hh:mm"
+   within one day, separated by ";"): the dehumidifier switched on and off by hand or by script
+   while automations were tried out (the door chime's beeps, Doorbell Quiet). Runtime and energy
+   (rpt.fact_climate_5min) still count every minute it ran. */
 CREATE VIEW rpt.fact_dehumidifier_session
 AS
 SELECT
-    CONVERT(datetime2(0), (s.session_start_utc AT TIME ZONE 'UTC') AT TIME ZONE cfg.time_zone) AS start_local,
+    l.start_local,
     CONVERT(datetime2(0), (s.session_end_utc AT TIME ZONE 'UTC') AT TIME ZONE cfg.time_zone) AS end_local,
     dd.calendar_date,
     s.minutes_on,
@@ -103,12 +108,21 @@ CROSS JOIN (
     SELECT
         COALESCE(MAX(CASE WHEN setting_key = 'time_zone' THEN setting_value END), N'UTC') AS time_zone,
         COALESCE(MAX(CASE WHEN setting_key = 'indoor_humidity_offset' THEN TRY_CONVERT(decimal(5, 2), setting_value) END), 0) AS rh_offset,
-        TRY_CONVERT(datetime2(0), MAX(CASE WHEN setting_key = 'report_start_local' THEN NULLIF(setting_value, N'') END), 126) AS report_start
+        TRY_CONVERT(datetime2(0), MAX(CASE WHEN setting_key = 'report_start_local' THEN NULLIF(setting_value, N'') END), 126) AS report_start,
+        MAX(CASE WHEN setting_key = 'test_periods_local' THEN setting_value END) AS test_periods
     FROM dw.setting
 ) AS cfg
+CROSS APPLY (SELECT CONVERT(datetime2(0), (s.session_start_utc AT TIME ZONE 'UTC') AT TIME ZONE cfg.time_zone) AS start_local) AS l
 WHERE s.session_end_utc IS NOT NULL
-  AND (cfg.report_start IS NULL
-       OR CONVERT(datetime2(0), (s.session_start_utc AT TIME ZONE 'UTC') AT TIME ZONE cfg.time_zone) >= cfg.report_start);
+  AND s.minutes_on >= 1
+  AND (cfg.report_start IS NULL OR l.start_local >= cfg.report_start)
+  AND NOT EXISTS (
+      SELECT 1
+      FROM STRING_SPLIT(COALESCE(cfg.test_periods, N''), N';') AS p
+      CROSS APPLY (SELECT LTRIM(RTRIM(p.value)) AS v) AS w
+      WHERE LEN(w.v) = 22
+        AND l.start_local >= TRY_CONVERT(datetime2(0), LEFT(w.v, 16) + N':00', 126)
+        AND l.start_local < TRY_CONVERT(datetime2(0), LEFT(w.v, 11) + RIGHT(w.v, 5) + N':00', 126));
 GO
 
 CREATE VIEW rpt.fact_event

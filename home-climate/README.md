@@ -46,7 +46,10 @@ erDiagram
   * local time with `AT TIME ZONE`, so a daylight-saving change can't break the day boundaries.
 * `rpt.*` views pivot the facts for Power BI (conditional aggregation), apply the sensor's
   calibration, and add the estimated energy use and cost. `rpt.daily_climate` adds a 7-day
-  rolling average (window function). Only finished runs are reported.
+  rolling average (window function). Only finished runs of a minute or more are reported (the
+  dehumidifier sometimes reports on and off again within a second; those blips aren't runs), and
+  runs during my hands-on testing of the automation (four short windows, kept in `dw.setting`)
+  are left out of the run statistics; runtime and energy still count every minute it ran.
 
 Files: [`sql/`](sql/) in deployment order, the loader in [`etl/`](etl/).
 
