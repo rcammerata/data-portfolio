@@ -24,12 +24,6 @@ table Sales
 		displayFolder: Margin
 		lineageTag: 570a8b75-5e5c-570c-945f-d6d4df6296f0
 
-	/// Sales on the lines with a known cost: what the margin is measured against.
-	measure 'Sales With Known Cost' = CALCULATE ( [Sales], NOT ISBLANK ( 'Sales'[State Cost] ) )
-		formatString: \$#,##0
-		displayFolder: Margin
-		lineageTag: 2ca7a92c-c465-42ab-b3a0-adfa47617259
-
 	/// Blank for a period without any known cost (2023 and 2024).
 	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Sales With Known Cost] )
 		formatString: 0.0%
@@ -120,6 +114,12 @@ table Sales
 		formatString: #,##0
 		displayFolder: Data
 		lineageTag: f2c17cc7-d6e1-5054-b055-4081ac435a64
+
+	/// Sales on the lines with a known cost: what the margin is measured against.
+	measure 'Sales With Known Cost' = CALCULATE ( [Sales], NOT ISBLANK ( 'Sales'[State Cost] ) )
+		formatString: \$#,##0
+		displayFolder: Margin
+		lineageTag: 2ca7a92c-c465-42ab-b3a0-adfa47617259
 
 	column Date
 		dataType: dateTime
