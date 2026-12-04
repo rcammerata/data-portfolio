@@ -41,7 +41,9 @@ erDiagram
     value (`LEAD` for the next change, `GENERATE_SERIES` for the buckets, `GREATEST`/`LEAST` for
     the overlap), instead of a plain average of whatever samples arrived;
   * **gaps and islands** to turn on/off changes into dehumidifier runs (the difference of two
-    `ROW_NUMBER`s labels each stretch);
+    `ROW_NUMBER`s labels each stretch); a run's decision is the automation's mode a minute after
+    it started, because the automation switches the dehumidifier on and records its new mode 2-3
+    seconds later (read at the very start, most runs showed the previous mode, "Off");
   * **events** (the pump emptying the bucket, too hot, mode changes) from `LAG` over each sensor;
   * local time with `AT TIME ZONE`, so a daylight-saving change can't break the day boundaries.
 * `rpt.*` views pivot the facts for Power BI (conditional aggregation), apply the sensor's

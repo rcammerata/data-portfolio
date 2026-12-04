@@ -53,8 +53,15 @@ table Sales
 		displayFolder: Time intelligence
 		lineageTag: adc447d6-6088-5a8a-9a97-cd99cd550d7b
 
-	/// Change against the same period one year earlier.
-	measure 'Sales YoY %' = DIVIDE ( [Sales] - [Sales PY], [Sales PY] )
+	/// Change against the same dates one year earlier, over the dates that have a year before them in the data: with every year shown, the first year (nothing to compare it with) would count on one side only.
+	measure 'Sales YoY %' =
+			VAR FirstSale = CALCULATE ( MIN ( 'Sales'[Date] ), REMOVEFILTERS ( ) )
+			VAR FirstComparable = EDATE ( DATE ( YEAR ( FirstSale ), MONTH ( FirstSale ), 1 ), 12 )
+			VAR Comparable = FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] >= FirstComparable )
+			VAR ThisPeriod = CALCULATE ( [Sales], Comparable )
+			VAR LastYear = CALCULATE ( [Sales PY], Comparable )
+			RETURN
+			    DIVIDE ( ThisPeriod - LastYear, LastYear )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Time intelligence
 		lineageTag: a4075f12-a15a-55d7-adb3-f6343f2e3e4f
@@ -193,8 +200,9 @@ table Sales
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Fixed decimal (exact cents): a floating-point total can come out a hair different depending on the order it is added up in, which gave RANKX ties and skipped ranks.
 	column 'Sale Dollars'
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: \$#,##0.00
 		lineageTag: d1bbc17c-9438-5061-9735-49a22a86afda
@@ -214,7 +222,7 @@ table Sales
 		annotation SummarizationSetBy = Automatic
 
 	column 'State Cost'
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: \$#,##0.00
 		lineageTag: 1bc6e45c-2207-5cc7-aafc-5ac519494127
@@ -224,7 +232,7 @@ table Sales
 		annotation SummarizationSetBy = Automatic
 
 	column 'Gross Margin Dollars'
-		dataType: double
+		dataType: decimal
 		isHidden
 		formatString: \$#,##0.00
 		lineageTag: a0afc5ec-43aa-583b-8449-fab069dc80e3
@@ -239,9 +247,10 @@ table Sales
 				let
 				    Source = Sql.Database(SqlServer, SqlDatabase),
 				    View = Source{[Schema = "rpt", Item = "fact_sales"]}[Data],
-				    Columns = Table.SelectColumns(View, {"calendar_date", "store_key", "item_key", "vendor_key", "category_key", "county_key", "bottles_sold", "sale_dollars", "volume_liters", "state_cost_dollars", "gross_margin_dollars"})
+				    Columns = Table.SelectColumns(View, {"calendar_date", "store_key", "item_key", "vendor_key", "category_key", "county_key", "bottles_sold", "sale_dollars", "volume_liters", "state_cost_dollars", "gross_margin_dollars"}),
+				    Money = Table.TransformColumnTypes(Columns, {{"sale_dollars", Currency.Type}, {"state_cost_dollars", Currency.Type}, {"gross_margin_dollars", Currency.Type}})
 				in
-				    Columns
+				    Money
 
 	annotation PBI_ResultType = Table
 

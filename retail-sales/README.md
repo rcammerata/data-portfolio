@@ -63,4 +63,7 @@ Files: [`sql/`](sql/) in deployment order, the loader in [`etl/`](etl/).
 
 `powerbi/RetailSales.pbip`. A star schema with a marked date table; measures include sales,
 gross margin % (on the lines with a known cost), average price per liter, sales prior year,
-YoY %, year to date and category share.
+YoY % (over the dates that have a year before them in the data), year to date, category share
+and store rank. Money columns are fixed decimal (exact cents): with floating-point totals, a
+store's sales could add up a hair differently in two places, and `RANKX` showed ties and
+skipped ranks.

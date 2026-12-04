@@ -386,13 +386,17 @@ BEGIN
               AND f.bucket_start_utc >= DATEADD(hour, -2, COALESCE(r.end_t, @to_utc))
             ORDER BY f.bucket_start_utc DESC
         ) AS h1
+        -- The run's decision: the automation's mode a minute after the run started. The automation
+        -- switches the dehumidifier on and records its new mode 2-3 seconds later, so the mode as of
+        -- the start (and the 5-minute bucket's) was still the old one: until Dec 3, 2026, 125 runs the
+        -- automation started on Max read "Off".
         OUTER APPLY (
-            SELECT TOP (1) x.decision_mode
-            FROM dw.fact_dehumidifier_5min AS x
-            WHERE x.bucket_start_utc <= r.start_t
-              AND x.bucket_start_utc >= DATEADD(hour, -2, r.start_t)
-              AND x.decision_mode IS NOT NULL
-            ORDER BY x.bucket_start_utc DESC
+            SELECT TOP (1) st.state AS decision_mode
+            FROM dw.entity_role AS er
+            CROSS APPLY dw.tvf_entity_states(er.entity_id, r.start_t, DATEADD(minute, 1, r.start_t)) AS st
+            WHERE er.role_code = 'decision_mode'
+              AND st.state IN (N'Max', N'Min', N'Off')
+            ORDER BY st.last_updated DESC
         ) AS dec;
         SET @sessions = @@ROWCOUNT;
 
