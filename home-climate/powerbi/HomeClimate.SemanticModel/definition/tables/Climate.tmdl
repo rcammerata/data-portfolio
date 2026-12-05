@@ -85,6 +85,17 @@ table Climate
 		displayFolder: Data
 		lineageTag: 59b87d94-8c33-5d2c-8c5f-57ce7fd37c0d
 
+	/// Runtime of each day in whole hours, at most 24 (the day the clocks go back has 25 hours); summed over days.
+	measure 'Daily Runtime Hours' =
+			SUMX (
+			    VALUES ( 'Date'[Date] ),
+			    VAR DayHours = [Runtime Hours]
+			    RETURN IF ( NOT ISBLANK ( DayHours ), MIN ( DayHours, 24 ) )
+			)
+		formatString: #,##0
+		displayFolder: Dehumidifier
+		lineageTag: 3bc5ec26-3a60-4a34-9076-20fab1d6ddf9
+
 	column 'Time (UTC)'
 		dataType: dateTime
 		isHidden

@@ -42,11 +42,12 @@
                       "Entity": "Climate"
                     }
                   },
-                  "Property": "Runtime Hours"
+                  "Property": "Daily Runtime Hours"
                 }
               },
-              "queryRef": "Climate.Runtime Hours",
-              "nativeQueryRef": "Runtime Hours"
+              "queryRef": "Climate.Daily Runtime Hours",
+              "nativeQueryRef": "Daily Runtime Hours",
+              "displayName": "Runtime Hours"
             }
           ]
         }
@@ -92,6 +93,34 @@
       "valueAxis": [
         {
           "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
             "gridlineColor": {
               "solid": {
                 "color": {
@@ -154,7 +183,7 @@
     "filters": [
       {
         "name": "240ca910264537c7d1cf",
-        "displayName": "Runtime Hours",
+        "displayName": "Daily Runtime Hours",
         "field": {
           "Measure": {
             "Expression": {
@@ -162,7 +191,7 @@
                 "Entity": "Climate"
               }
             },
-            "Property": "Runtime Hours"
+            "Property": "Daily Runtime Hours"
           }
         },
         "type": "Advanced"

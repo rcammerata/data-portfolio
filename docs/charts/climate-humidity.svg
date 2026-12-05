@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Indoor Humidity vs Target, Last 90 Days (%)" class="chart">
-<style>.chart{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.chart-title{font-size:15px;font-weight:600;fill:#0b0b0b}.axis,.legend{font-size:11px;fill:#52514e}.value{font-size:11px;fill:#0b0b0b;font-weight:600}.grid{stroke:#e1e0d9;stroke-width:1}.baseline{stroke:#c3c2b7;stroke-width:1}.line{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ref{stroke:#898781}.dot{stroke:#fcfcfb;stroke-width:2}.hit{fill:transparent}.s1{stroke:#2a78d6}.f1{fill:#2a78d6}.s2{stroke:#eb6834}.f2{fill:#eb6834}.s3{stroke:#1baf7a}.f3{fill:#1baf7a}.s4{stroke:#eda100}.f4{fill:#eda100}.s5{stroke:#e87ba4}.f5{fill:#e87ba4}.s6{stroke:#008300}.f6{fill:#008300}.s7{stroke:#6250d6}.f7{fill:#6250d6}.s8{stroke:#e34948}.f8{fill:#e34948}</style><rect width="760" height="300" rx="8" fill="#fcfcfb"/><title>Indoor Humidity vs Target, Last 90 Days (%)</title>
-<text x="56" y="20" class="chart-title">Indoor Humidity vs Target, Last 90 Days (%)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Indoor Humidity vs Target, Last 30 Days (%)" class="chart">
+<style>.chart{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.chart-title{font-size:15px;font-weight:600;fill:#0b0b0b}.axis,.legend{font-size:11px;fill:#52514e}.value{font-size:11px;fill:#0b0b0b;font-weight:600}.grid{stroke:#e1e0d9;stroke-width:1}.baseline{stroke:#c3c2b7;stroke-width:1}.line{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ref{stroke:#898781}.dot{stroke:#fcfcfb;stroke-width:2}.hit{fill:transparent}.s1{stroke:#2a78d6}.f1{fill:#2a78d6}.s2{stroke:#eb6834}.f2{fill:#eb6834}.s3{stroke:#1baf7a}.f3{fill:#1baf7a}.s4{stroke:#eda100}.f4{fill:#eda100}.s5{stroke:#e87ba4}.f5{fill:#e87ba4}.s6{stroke:#008300}.f6{fill:#008300}.s7{stroke:#6250d6}.f7{fill:#6250d6}.s8{stroke:#e34948}.f8{fill:#e34948}</style><rect width="760" height="300" rx="8" fill="#fcfcfb"/><title>Indoor Humidity vs Target, Last 30 Days (%)</title>
+<text x="56" y="20" class="chart-title">Indoor Humidity vs Target, Last 30 Days (%)</text>
 <line x1="56" x2="74" y1="36" y2="36" class="s1" stroke-width="2"/>
 <text x="80" y="40" class="legend">Indoor Humidity</text>
 <line x1="193.5" x2="211.5" y1="36" y2="36" class="ref" stroke-width="2" stroke-dasharray="6 4"/>
@@ -16,16 +16,16 @@
 <line x1="56" x2="704" y1="54.0" y2="54.0" class="grid"/>
 <text x="48" y="58.0" class="axis" text-anchor="end">50</text>
 <line x1="56" x2="704" y1="260.0" y2="260.0" class="baseline"/>
-<text x="56.0" y="278" class="axis" text-anchor="middle">10-20</text>
-<text x="148.6" y="278" class="axis" text-anchor="middle">10-26</text>
-<text x="241.1" y="278" class="axis" text-anchor="middle">11-01</text>
-<text x="333.7" y="278" class="axis" text-anchor="middle">11-07</text>
-<text x="426.3" y="278" class="axis" text-anchor="middle">11-13</text>
-<text x="518.9" y="278" class="axis" text-anchor="middle">11-19</text>
-<text x="611.4" y="278" class="axis" text-anchor="middle">11-25</text>
+<text x="78.3" y="278" class="axis" text-anchor="middle">11-03</text>
+<text x="167.7" y="278" class="axis" text-anchor="middle">11-07</text>
+<text x="257.1" y="278" class="axis" text-anchor="middle">11-11</text>
+<text x="346.5" y="278" class="axis" text-anchor="middle">11-15</text>
+<text x="435.9" y="278" class="axis" text-anchor="middle">11-19</text>
+<text x="525.2" y="278" class="axis" text-anchor="middle">11-23</text>
+<text x="614.6" y="278" class="axis" text-anchor="middle">11-27</text>
 <text x="704.0" y="278" class="axis" text-anchor="middle">12-01</text>
-<polyline points="56.0,128.7 71.4,221.4 86.9,216.2 102.3,226.5 117.7,236.8 133.1,211.1 148.6,167.3 164.0,131.2 179.4,123.5 194.9,162.2 210.3,195.6 225.7,177.6 241.1,154.4 256.6,128.7 272.0,175.0 287.4,154.4 302.9,105.5 318.3,198.2 333.7,187.9 349.1,136.4 364.6,198.2 380.0,139.0 395.4,203.3 410.9,169.9 426.3,169.9 441.7,162.2 457.1,128.7 472.6,151.8 488.0,157.0 503.4,169.9 518.9,175.0 534.3,175.0 549.7,172.5 565.1,115.8 580.6,162.2 596.0,133.8 611.4,172.5 626.9,164.7 642.3,154.4 657.7,149.3 673.1,141.5 688.6,195.6 704.0,162.2" fill="none" class="s1 line"/>
+<polyline points="56.0,128.7 78.3,175.0 100.7,154.4 123.0,105.5 145.4,198.2 167.7,187.9 190.1,136.4 212.4,198.2 234.8,139.0 257.1,203.3 279.4,169.9 301.8,169.9 324.1,162.2 346.5,128.7 368.8,151.8 391.2,157.0 413.5,169.9 435.9,175.0 458.2,175.0 480.6,172.5 502.9,115.8 525.2,162.2 547.6,133.8 569.9,172.5 592.3,164.7 614.6,154.4 637.0,149.3 659.3,141.5 681.7,195.6 704.0,162.2" fill="none" class="s1 line"/>
 <circle cx="704.0" cy="162.2" r="4" class="f1 dot"/>
 <text x="712.0" y="166.2" class="value">45.8</text>
-<polyline points="56.0,185.3 71.4,182.8 86.9,182.8 102.3,182.8 117.7,182.8 133.1,205.9 148.6,205.9 164.0,180.2 179.4,105.5 194.9,105.5 210.3,105.5 225.7,105.5 241.1,105.5 256.6,105.5 272.0,105.5 287.4,105.5 302.9,105.5 318.3,105.5 333.7,105.5 349.1,105.5 364.6,105.5 380.0,105.5 395.4,105.5 410.9,105.5 426.3,105.5 441.7,105.5 457.1,105.5 472.6,105.5 488.0,105.5 503.4,105.5 518.9,105.5 534.3,105.5 549.7,105.5 565.1,105.5 580.6,105.5 596.0,105.5 611.4,105.5 626.9,105.5 642.3,105.5 657.7,105.5 673.1,105.5 688.6,105.5 704.0,105.5" fill="none" class="ref line" stroke-dasharray="6 4"/>
+<polyline points="56.0,105.5 78.3,105.5 100.7,105.5 123.0,105.5 145.4,105.5 167.7,105.5 190.1,105.5 212.4,105.5 234.8,105.5 257.1,105.5 279.4,105.5 301.8,105.5 324.1,105.5 346.5,105.5 368.8,105.5 391.2,105.5 413.5,105.5 435.9,105.5 458.2,105.5 480.6,105.5 502.9,105.5 525.2,105.5 547.6,105.5 569.9,105.5 592.3,105.5 614.6,105.5 637.0,105.5 659.3,105.5 681.7,105.5 704.0,105.5" fill="none" class="ref line" stroke-dasharray="6 4"/>
 </svg>
