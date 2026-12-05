@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Indoor Humidity vs Target, Last 30 Days (%)" class="chart">
-<style>.chart{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.chart-title{font-size:15px;font-weight:600;fill:#0b0b0b}.axis,.legend{font-size:11px;fill:#52514e}.value{font-size:11px;fill:#0b0b0b;font-weight:600}.grid{stroke:#e1e0d9;stroke-width:1}.baseline{stroke:#c3c2b7;stroke-width:1}.line{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ref{stroke:#898781}.dot{stroke:#fcfcfb;stroke-width:2}.hit{fill:transparent}.s1{stroke:#2a78d6}.f1{fill:#2a78d6}.s2{stroke:#eb6834}.f2{fill:#eb6834}.s3{stroke:#1baf7a}.f3{fill:#1baf7a}.s4{stroke:#eda100}.f4{fill:#eda100}.s5{stroke:#e87ba4}.f5{fill:#e87ba4}.s6{stroke:#008300}.f6{fill:#008300}.s7{stroke:#6250d6}.f7{fill:#6250d6}.s8{stroke:#e34948}.f8{fill:#e34948}</style><rect width="760" height="300" rx="8" fill="#fcfcfb"/><title>Indoor Humidity vs Target, Last 30 Days (%)</title>
+<style>.chart{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}.chart-title{font-size:15px;font-weight:600;fill:#0b0b0b}.axis,.legend{font-size:11px;fill:#52514e}.value{font-size:11px;fill:#0b0b0b;font-weight:600}.grid{stroke:#e1e0d9;stroke-width:1}.baseline{stroke:#c3c2b7;stroke-width:1}.line{stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ref{stroke:#898781}.dot{stroke:#fcfcfb;stroke-width:2}.hit{fill:transparent}.s1{stroke:#2a78d6}.f1{fill:#2a78d6}.s2{stroke:#eb6834}.f2{fill:#eb6834}.s3{stroke:#1baf7a}.f3{fill:#1baf7a}.s4{stroke:#eda100}.f4{fill:#eda100}.s5{stroke:#e87ba4}.f5{fill:#e87ba4}.s6{stroke:#008300}.f6{fill:#008300}.s7{stroke:#6250d6}.f7{fill:#6250d6}.s8{stroke:#e34948}.f8{fill:#e34948}.s9{stroke:#3fbbd7}.f9{fill:#3fbbd7}.s10{stroke:#c77dff}.f10{fill:#c77dff}</style><rect width="760" height="300" rx="8" fill="#fcfcfb"/><title>Indoor Humidity vs Target, Last 30 Days (%)</title>
 <text x="56" y="20" class="chart-title">Indoor Humidity vs Target, Last 30 Days (%)</text>
-<line x1="56" x2="74" y1="36" y2="36" class="s1" stroke-width="2"/>
+<line x1="56" x2="74" y1="36" y2="36" class="s9" stroke-width="2"/>
 <text x="80" y="40" class="legend">Indoor Humidity</text>
 <line x1="193.5" x2="211.5" y1="36" y2="36" class="ref" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="217.5" y="40" class="legend">Target Maximum</text>
@@ -24,8 +24,8 @@
 <text x="525.2" y="278" class="axis" text-anchor="middle">11-23</text>
 <text x="614.6" y="278" class="axis" text-anchor="middle">11-27</text>
 <text x="704.0" y="278" class="axis" text-anchor="middle">12-01</text>
-<polyline points="56.0,128.7 78.3,175.0 100.7,154.4 123.0,105.5 145.4,198.2 167.7,187.9 190.1,136.4 212.4,198.2 234.8,139.0 257.1,203.3 279.4,169.9 301.8,169.9 324.1,162.2 346.5,128.7 368.8,151.8 391.2,157.0 413.5,169.9 435.9,175.0 458.2,175.0 480.6,172.5 502.9,115.8 525.2,162.2 547.6,133.8 569.9,172.5 592.3,164.7 614.6,154.4 637.0,149.3 659.3,141.5 681.7,195.6 704.0,162.2" fill="none" class="s1 line"/>
-<circle cx="704.0" cy="162.2" r="4" class="f1 dot"/>
+<polyline points="56.0,128.7 78.3,175.0 100.7,154.4 123.0,105.5 145.4,198.2 167.7,187.9 190.1,136.4 212.4,198.2 234.8,139.0 257.1,203.3 279.4,169.9 301.8,169.9 324.1,162.2 346.5,128.7 368.8,151.8 391.2,157.0 413.5,169.9 435.9,175.0 458.2,175.0 480.6,172.5 502.9,115.8 525.2,162.2 547.6,133.8 569.9,172.5 592.3,164.7 614.6,154.4 637.0,149.3 659.3,141.5 681.7,195.6 704.0,162.2" fill="none" class="s9 line"/>
+<circle cx="704.0" cy="162.2" r="4" class="f9 dot"/>
 <text x="712.0" y="166.2" class="value">45.8</text>
 <polyline points="56.0,105.5 78.3,105.5 100.7,105.5 123.0,105.5 145.4,105.5 167.7,105.5 190.1,105.5 212.4,105.5 234.8,105.5 257.1,105.5 279.4,105.5 301.8,105.5 324.1,105.5 346.5,105.5 368.8,105.5 391.2,105.5 413.5,105.5 435.9,105.5 458.2,105.5 480.6,105.5 502.9,105.5 525.2,105.5 547.6,105.5 569.9,105.5 592.3,105.5 614.6,105.5 637.0,105.5 659.3,105.5 681.7,105.5 704.0,105.5" fill="none" class="ref line" stroke-dasharray="6 4"/>
 </svg>
