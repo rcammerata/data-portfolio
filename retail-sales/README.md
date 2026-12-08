@@ -6,8 +6,8 @@ publishes every sale to licensed stores.
 
 ![Monthly Sales by Category Group](../docs/charts/retail-monthly.svg)
 
-**Last 12 months:** $416.8M in sales (-3.0% vs the 12 months before),
-from 9,750,895 sales lines loaded (2023-01 to 2026-10). Live charts:
+**Last 12 months:** $418.1M in sales (-1.5% vs the 12 months before),
+from 9,964,748 sales lines loaded (2023-01 to 2026-11). Live charts:
 https://rcammerata.github.io/data-portfolio/retail.html
 
 ## Data
