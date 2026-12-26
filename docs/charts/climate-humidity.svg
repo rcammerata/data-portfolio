@@ -16,16 +16,16 @@
 <line x1="56" x2="704" y1="54.0" y2="54.0" class="grid"/>
 <text x="48" y="58.0" class="axis" text-anchor="end">50</text>
 <line x1="56" x2="704" y1="260.0" y2="260.0" class="baseline"/>
-<text x="78.3" y="278" class="axis" text-anchor="middle">11-23</text>
-<text x="167.7" y="278" class="axis" text-anchor="middle">11-27</text>
-<text x="257.1" y="278" class="axis" text-anchor="middle">12-01</text>
-<text x="346.5" y="278" class="axis" text-anchor="middle">12-05</text>
-<text x="435.9" y="278" class="axis" text-anchor="middle">12-09</text>
-<text x="525.2" y="278" class="axis" text-anchor="middle">12-13</text>
-<text x="614.6" y="278" class="axis" text-anchor="middle">12-17</text>
-<text x="704.0" y="278" class="axis" text-anchor="middle">12-21</text>
-<polyline points="56.0,115.8 78.3,162.2 100.7,133.8 123.0,172.5 145.4,164.7 167.7,154.4 190.1,149.3 212.4,141.5 234.8,195.6 257.1,162.2 279.4,190.5 301.8,159.6 324.1,146.7 346.5,198.2 368.8,203.3 391.2,167.3 413.5,190.5 435.9,159.6 458.2,185.3 480.6,141.5 502.9,128.7 525.2,157.0 547.6,200.8 569.9,182.8 592.3,154.4 614.6,157.0 637.0,162.2 659.3,139.0 681.7,154.4 704.0,151.8" fill="none" class="s9 line"/>
-<circle cx="704.0" cy="151.8" r="4" class="f9 dot"/>
-<text x="712.0" y="155.8" class="value">46.2</text>
+<text x="78.3" y="278" class="axis" text-anchor="middle">11-24</text>
+<text x="167.7" y="278" class="axis" text-anchor="middle">11-28</text>
+<text x="257.1" y="278" class="axis" text-anchor="middle">12-02</text>
+<text x="346.5" y="278" class="axis" text-anchor="middle">12-06</text>
+<text x="435.9" y="278" class="axis" text-anchor="middle">12-10</text>
+<text x="525.2" y="278" class="axis" text-anchor="middle">12-14</text>
+<text x="614.6" y="278" class="axis" text-anchor="middle">12-18</text>
+<text x="704.0" y="278" class="axis" text-anchor="middle">12-22</text>
+<polyline points="56.0,162.2 78.3,133.8 100.7,172.5 123.0,164.7 145.4,154.4 167.7,149.3 190.1,141.5 212.4,195.6 234.8,162.2 257.1,190.5 279.4,159.6 301.8,146.7 324.1,198.2 346.5,203.3 368.8,167.3 391.2,190.5 413.5,159.6 435.9,185.3 458.2,141.5 480.6,128.7 502.9,157.0 525.2,200.8 547.6,182.8 569.9,154.4 592.3,157.0 614.6,162.2 637.0,139.0 659.3,154.4 681.7,151.8 704.0,154.4" fill="none" class="s9 line"/>
+<circle cx="704.0" cy="154.4" r="4" class="f9 dot"/>
+<text x="712.0" y="158.4" class="value">46.1</text>
 <polyline points="56.0,105.5 78.3,105.5 100.7,105.5 123.0,105.5 145.4,105.5 167.7,105.5 190.1,105.5 212.4,105.5 234.8,105.5 257.1,105.5 279.4,105.5 301.8,105.5 324.1,105.5 346.5,105.5 368.8,105.5 391.2,105.5 413.5,105.5 435.9,105.5 458.2,105.5 480.6,105.5 502.9,105.5 525.2,105.5 547.6,105.5 569.9,105.5 592.3,105.5 614.6,105.5 637.0,105.5 659.3,105.5 681.7,105.5 704.0,105.5" fill="none" class="ref line" stroke-dasharray="6 4"/>
 </svg>
